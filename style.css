@@ -104,124 +104,233 @@ a {
 }
 
 
-
 /* =========================================
    3. ÚVODNÍ BANNER
 ========================================= */
 
 .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
     align-items: center;
-    gap: 65px;
 
-    min-height: 490px;
-    padding: 45px 0 70px;
+    min-height: 650px;
+    margin: 0 -20px;
+    padding: 45px 26px 75px;
+
+    background-color: #594032;
+    color: var(--white);
+    border-radius: 18px;
 }
 
-.hero-main {
-    min-width: 0;
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 25%;
 }
 
-.eyebrow {
-    margin: 0 0 20px;
-    font-size: 12px;
-    letter-spacing: 4px;
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(53, 36, 27, 0.48) 0%,
+        rgba(53, 36, 27, 0.68) 48%,
+        rgba(53, 36, 27, 0.90) 100%
+    );
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.hero .eyebrow {
+    margin: 0 0 18px;
+    color: rgba(255, 248, 240, 0.88);
+    font-size: 10px;
+    letter-spacing: 3px;
     line-height: 1.6;
 }
 
 .hero h1 {
     margin: 0;
     font-family: Georgia, serif;
-    font-size: clamp(52px, 6vw, 82px);
+    font-size: clamp(48px, 11vw, 68px);
     font-weight: normal;
-    line-height: 1.05;
+    line-height: 1.04;
 }
 
-.subtitle {
-    margin-top: 25px;
-    font-size: 13px;
-    letter-spacing: 3px;
+.hero .subtitle {
+    margin: 20px 0 0;
+    color: rgba(255, 248, 240, 0.9);
+    font-size: 10px;
+    letter-spacing: 1.6px;
     line-height: 1.8;
 }
 
-.hero-side {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-top: 45px;
+.hero-description {
+    max-width: 470px;
+    margin: 22px 0 0;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
 }
 
-.hero-note {
-    max-width: 190px;
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+
+    max-width: 490px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 248, 240, 0.38);
+}
+
+.hero-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+}
+
+.hero-feature span {
+    flex-shrink: 0;
+    color: #E7C5A9;
     font-family: Georgia, serif;
-    font-size: 23px;
-    font-style: italic;
+    font-size: 12px;
+}
+
+.hero-feature p {
+    margin: 0;
+    color: rgba(255, 248, 240, 0.95);
+    font-size: 11px;
     line-height: 1.5;
 }
 
-.hero-info {
-    max-width: 175px;
-    padding-left: 22px;
-    border-left: 1px solid var(--brown-light);
-}
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
 
-.hero-info p {
-    margin: 0 0 15px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    line-height: 1.6;
-}
+    margin-top: 30px;
+    padding: 14px 21px;
 
-.hero-info p:last-child {
-    margin-bottom: 0;
-}
-
-/* Fotografie v úvodu */
-
-.hero-visual {
-    position: relative;
-    min-width: 0;
-    isolation: isolate;
-}
-
-.hero-visual::before {
-    content: "";
-    position: absolute;
-    top: 25px;
-    right: -18px;
-    bottom: -18px;
-    left: 25px;
-    z-index: -1;
-
-    border-radius: 45% 45% 18px 18px;
-    background-color: var(--olive-light);
-}
-
-.hero-visual img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 30%;
-    border-radius: 45% 45% 18px 18px;
-}
-
-.hero-photo-label {
-    position: absolute;
-    right: 12px;
-    bottom: 14px;
-
-    padding: 10px 14px;
     border-radius: 30px;
+    background-color: var(--white);
+    color: #594032;
 
-    background-color: rgba(104, 116, 71, 0.92);
-    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
 
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.hero-button:hover {
+    background-color: #E8D8CA;
+    transform: translateY(-2px);
+}
+
+.hero-button span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.hero-bottom-label {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+
+    color: rgba(255, 248, 240, 0.8);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: right;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        min-height: 620px;
+        margin: 0;
+        padding: 65px 55px 85px;
+        border-radius: 20px;
+    }
+
+    .hero-background {
+        object-position: center 30%;
+    }
+
+    .hero::before {
+        background: linear-gradient(
+            90deg,
+            rgba(53, 36, 27, 0.94) 0%,
+            rgba(53, 36, 27, 0.82) 42%,
+            rgba(53, 36, 27, 0.42) 72%,
+            rgba(53, 36, 27, 0.16) 100%
+        );
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .hero .eyebrow {
+        font-size: 11px;
+        letter-spacing: 3.5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(64px, 6vw, 82px);
+    }
+
+    .hero .subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 21px;
+    }
+
+    .hero-features {
+        gap: 18px 22px;
+    }
+
+    .hero-feature p {
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .hero {
+        min-height: 680px;
+        padding-left: 70px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero h1 {
+        font-size: 88px;
+    }
+
+    .hero-background {
+        object-position: center 32%;
+    }
+}
 
 
 /* =========================================
@@ -252,8 +361,6 @@ a {
     font-size: 14px;
     line-height: 1.6;
 }
-
-/* Jednotlivé cenové kartičky */
 
 .price-item {
     display: flex;
@@ -293,8 +400,6 @@ a {
     line-height: 1.5;
 }
 
-/* Cena */
-
 .price-item strong {
     flex-shrink: 0;
     padding: 8px 14px;
@@ -307,8 +412,6 @@ a {
     font-size: 21px;
     white-space: nowrap;
 }
-
-/* Úvodní konzultace zdarma */
 
 .price-item:nth-of-type(2) {
     background-color: #F0F0E3;
@@ -323,8 +426,6 @@ a {
     letter-spacing: 1px;
 }
 
-/* Balíčky – jemné zvýraznění */
-
 .price-item:nth-of-type(7),
 .price-item:nth-of-type(8) {
     border-color: #C6A48B;
@@ -337,7 +438,7 @@ a {
 
 
 /* =========================================
-   5. KDE TRÉNUJEME
+   5. MOŽNOSTI TRÉNINKU
 ========================================= */
 
 .training {
@@ -382,8 +483,6 @@ a {
     border-radius: 17px;
 }
 
-/* Fotografie */
-
 .training-image {
     position: relative;
 }
@@ -399,8 +498,6 @@ a {
 .training-image img {
     border-radius: 16px 16px 0 0;
 }
-
-/* Štítek na fotografii */
 
 .training-badge {
     position: absolute;
@@ -446,8 +543,6 @@ a {
     font-size: 13px;
     font-weight: normal;
 }
-
-/* Texty v kartách */
 
 .training-card h3 {
     margin: 26px 20px 12px;
@@ -507,6 +602,32 @@ a {
 
     font-size: 14px;
 }
+
+
+/* Tlačítka v kartách */
+
+.training-card .training-button {
+    display: block;
+    margin: 22px 20px 0;
+    padding: 13px 18px;
+
+    border-radius: 30px;
+    background-color: var(--olive);
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.training-card .training-button:hover {
+    background-color: #535F37;
+    transform: translateY(-2px);
+}
+
 
 /* Individuální dojezd */
 
@@ -573,6 +694,30 @@ a {
     line-height: 1.6;
 }
 
+.training-extra-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+
+    display: inline-block;
+    margin-top: 4px;
+    padding: 11px 20px;
+
+    border-radius: 30px;
+    background-color: var(--olive);
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+
+    transition: background-color 0.2s ease;
+}
+
+.training-extra-button:hover {
+    background-color: #535F37;
+}
+
 
 /* =========================================
    6. O MNĚ
@@ -597,8 +742,6 @@ a {
     font-size: 42px;
     font-weight: normal;
 }
-
-/* Osobní medailonek */
 
 .about-profile {
     display: grid;
@@ -636,8 +779,6 @@ a {
     line-height: 1.8;
 }
 
-/* Tři informační sloupce */
-
 .about-info {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -664,8 +805,6 @@ a {
     gap: 13px;
     margin-bottom: 16px;
 }
-
-/* Hnědé kruhové ikonky */
 
 .about-icon {
     display: flex;
@@ -806,6 +945,7 @@ a {
 .contact-detail a:hover {
     text-decoration: underline;
 }
+
 
 /* Formulář */
 
@@ -972,18 +1112,6 @@ a {
         font-size: 12px;
     }
 
-    .hero {
-        gap: 25px;
-    }
-
-    .hero-side {
-        gap: 18px;
-    }
-
-    .hero-note {
-        font-size: 19px;
-    }
-
     .training-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1000,6 +1128,11 @@ a {
         padding: 5px 0 5px 20px;
         border-top: 0;
         border-left: 1px solid #DADCC8;
+    }
+
+    .training-extra-button {
+        grid-column: 2 / -1;
+        justify-self: start;
     }
 
     .about-profile {
@@ -1027,18 +1160,6 @@ a {
     .about-item-heading h3 {
         font-size: 14px;
     }
-
-        .hero {
-        gap: 30px;
-    }
-
-    .hero-side {
-        gap: 18px;
-    }
-
-    .hero-note {
-        font-size: 19px;
-    }
 }
 
 
@@ -1052,12 +1173,19 @@ a {
         padding: 0 20px;
     }
 
+
     /* Navigace */
 
     .main-nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
         flex-direction: row;
-        margin-bottom: 20px;
-        padding: 18px 0;
+        margin: 0 -20px 20px;
+        padding: 18px 20px;
+
+        background-color: var(--cream);
     }
 
     .logo {
@@ -1111,73 +1239,6 @@ a {
         text-decoration: none;
     }
 
-    /* Úvodní banner */
-
-.hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    min-height: 0;
-    padding: 30px 0 40px;
-}
-
-.hero .eyebrow {
-    margin-bottom: 15px;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.hero h1 {
-    font-size: clamp(43px, 11vw, 58px);
-    line-height: 1.08;
-}
-
-.subtitle {
-    margin-top: 18px;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    line-height: 1.8;
-}
-
-.hero-side {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.hero-note {
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-.hero-info {
-    padding-left: 13px;
-}
-
-.hero-info p {
-    margin-bottom: 10px;
-    font-size: 9px;
-    letter-spacing: 0.7px;
-}
-
-.hero-visual {
-    max-width: 420px;
-    margin: 0 auto;
-}
-
-.hero-visual img {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 45% 45% 16px 16px;
-}
-
-.hero-visual::before {
-    top: 15px;
-    right: -10px;
-    bottom: -10px;
-    left: 15px;
-}
 
     /* Ceník */
 
@@ -1230,7 +1291,8 @@ a {
         font-size: 11px;
     }
 
-    /* Kde trénujeme */
+
+    /* Možnosti tréninku */
 
     .training {
         margin-top: 55px;
@@ -1270,6 +1332,12 @@ a {
         font-size: 14px;
     }
 
+    .training-card .training-button {
+        width: calc(100% - 40px);
+        margin: 22px 20px 0;
+        padding: 14px 18px;
+    }
+
     .training-extra {
         grid-template-columns: 48px minmax(0, 1fr);
         column-gap: 12px;
@@ -1288,6 +1356,13 @@ a {
     .training-extra > p {
         font-size: 13px;
     }
+
+    .training-extra-button {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        width: 100%;
+    }
+
 
     /* O mně */
 
@@ -1356,6 +1431,7 @@ a {
         line-height: 1.65;
     }
 
+
     /* Kontakt */
 
     .contact {
@@ -1398,6 +1474,7 @@ a {
         width: 100%;
         padding: 14px 20px;
     }
+
 
     /* Patička */
 

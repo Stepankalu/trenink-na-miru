@@ -3,31 +3,19 @@
 <html lang="cs">
 
 <head>
-    <!-- Nastavení stránky -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Trénink na míru | Osobní trenérka</title>
-
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-    <!-- =================================
-         1. NAVIGACE
-    ================================== -->
+    <!-- 1. NAVIGACE -->
 
     <nav class="main-nav" aria-label="Hlavní navigace">
 
-        <a href="#uvod" class="logo">
-            TRÉNINK NA MÍRU
-        </a>
-
-        <!-- Menu pro počítač -->
+        <a href="#uvod" class="logo">TRÉNINK NA MÍRU</a>
 
         <div class="nav-links">
             <a href="#uvod">Úvod</a>
@@ -37,13 +25,8 @@
             <a href="#kontakt">Kontakt</a>
         </div>
 
-        <!-- Menu pro mobil -->
-
         <details class="mobile-menu">
-
-            <summary aria-label="Otevřít navigaci">
-                ☰
-            </summary>
+            <summary aria-label="Otevřít navigaci">☰</summary>
 
             <div class="mobile-links">
                 <a href="#uvod">Úvod</a>
@@ -52,62 +35,75 @@
                 <a href="#cenik">Ceník</a>
                 <a href="#kontakt">Kontakt</a>
             </div>
-
         </details>
 
     </nav>
 
 
-<!-- =================================
-     2. ÚVODNÍ BANNER
-================================== -->
+    <!-- 2. ÚVODNÍ BANNER -->
 
-<header class="hero" id="uvod">
+    <header class="hero" id="uvod">
 
-    <div class="hero-main">
+        <img
+            class="hero-background"
+            src="images/klara-beh.jpg"
+            alt=""
+            aria-hidden="true"
+        >
 
-        <p class="eyebrow">
-            OSOBNÍ TRÉNINKY • PRAHA A OKOLÍ
-        </p>
+        <div class="hero-content">
 
-        <h1>Trénink na míru</h1>
+            <p class="eyebrow">OSOBNÍ TRÉNINKY • PRAHA A OKOLÍ</p>
 
-        <p class="subtitle">
-            SÍLA • KONDICE • TECHNIKA • ZDRAVĚJŠÍ TY
-        </p>
+            <h1>Trénink na míru</h1>
 
-        <div class="hero-side">
+            <p class="subtitle">
+                SÍLA • KONDICE • TECHNIKA • ZDRAVĚJŠÍ TY
+            </p>
 
-            <div class="hero-note">
-                Kvalitní trénink
-                s profesionálním přístupem
+            <p class="hero-description">
+                Kvalitní trénink s profesionálním přístupem.
+                Individuálně, s respektem k tvým možnostem a cílům.
+            </p>
+
+            <div class="hero-features">
+
+                <div class="hero-feature">
+                    <span>01</span>
+                    <p>Individuální přístup</p>
+                </div>
+
+                <div class="hero-feature">
+                    <span>02</span>
+                    <p>Dlouhodobé výsledky</p>
+                </div>
+
+                <div class="hero-feature">
+                    <span>03</span>
+                    <p>Síla a kondice</p>
+                </div>
+
+                <div class="hero-feature">
+                    <span>04</span>
+                    <p>Pro začátečníky i pokročilé</p>
+                </div>
+
             </div>
 
-            <div class="hero-info">
-                <p>INDIVIDUÁLNÍ PŘÍSTUP</p>
-                <p>DLOUHODOBÉ VÝSLEDKY</p>
-                <p>PRO ZAČÁTEČNÍKY I POKROČILÉ</p>
-            </div>
+            <a href="#kontakt" class="hero-button">
+                Domluvit trénink <span aria-hidden="true">→</span>
+            </a>
 
         </div>
 
-    </div>
+        <div class="hero-bottom-label">
+            POHYB, KTERÝ DÁVÁ SMYSL
+        </div>
 
-    <div class="hero-visual">
-        <img
-            src="images/klara-beh.jpg"
-            alt="Klára při běžeckém závodě"
-        >
-        <span class="hero-photo-label">POHYB, KTERÝ DÁVÁ SMYSL</span>
-    </div>
-
-</header>
+    </header>
 
 
-
-    <!-- =================================
-         3. MOŽNOSTI TRÉNINKU
-    ================================== -->
+    <!-- 3. MOŽNOSTI TRÉNINKU -->
 
     <section class="training" id="trenink">
 
@@ -147,6 +143,10 @@
                     <li>možnost využití MultiSport</li>
                 </ul>
 
+                <a href="#kontakt" class="contact-button training-button">
+                    Objednat trénink →
+                </a>
+
             </article>
 
 
@@ -180,6 +180,10 @@
 
                 <strong>BEZ PŘÍPLATKU</strong>
 
+                <a href="#kontakt" class="contact-button training-button">
+                    Objednat trénink →
+                </a>
+
             </article>
 
 
@@ -212,6 +216,10 @@
 
                 <strong>Od 1 490 Kč</strong>
 
+                <a href="#kontakt" class="contact-button training-button">
+                    Objednat online trénink →
+                </a>
+
             </article>
 
         </div>
@@ -242,14 +250,16 @@
                 časových možností.
             </p>
 
+            <a href="#kontakt" class="contact-button training-extra-button">
+                Nezávazně se zeptat →
+            </a>
+
         </div>
 
     </section>
 
 
-    <!-- =================================
-         4. O MNĚ
-    ================================== -->
+    <!-- 4. O MNĚ -->
 
     <section class="about" id="omne">
 
@@ -257,9 +267,6 @@
             <p class="eyebrow">POZNEJ SVOU TRENÉRKU</p>
             <h2>O mně</h2>
         </div>
-
-
-        <!-- Osobní medailonek -->
 
         <div class="about-profile">
 
@@ -284,8 +291,6 @@
 
         </div>
 
-
-        <!-- Vzdělání, cíl a zaměření -->
 
         <div class="about-info">
 
@@ -375,73 +380,56 @@
     </section>
 
 
-    <!-- =================================
-         5. CENÍK TRÉNINKŮ
-    ================================== -->
+    <!-- 5. CENÍK TRÉNINKŮ -->
 
     <section class="pricing" id="cenik">
 
         <div class="pricing-heading">
-
             <h2>Ceník tréninků</h2>
 
             <p>
                 Individuální přístup a trénink podle tvých cílů.
             </p>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Úvodní konzultace</h3>
                 <p>Telefonicky • cca 10 minut</p>
             </div>
-
             <strong>ZDARMA</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>První zkušební trénink</h3>
                 <p>60 minut • seznámení a základní diagnostika</p>
             </div>
-
             <strong>600 Kč</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Jednorázový osobní trénink</h3>
                 <p>60 minut • trénink na míru podle tvých cílů</p>
             </div>
-
             <strong>900 Kč</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Trénink ve dvojici</h3>
                 <p>60 minut • trénink ve dvou</p>
             </div>
-
             <strong>700 Kč / osoba</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Individuální tréninkový plán (online)</h3>
                 <p>
@@ -449,41 +437,31 @@
                     zkušeností a vybavení
                 </p>
             </div>
-
             <strong>Od 1 490 Kč</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Balíček 5 tréninků</h3>
                 <p>60 minut • platnost 3 měsíce</p>
             </div>
-
             <strong>4 400 Kč</strong>
-
         </div>
 
 
         <div class="price-item">
-
             <div class="price-description">
                 <h3>Balíček 10 tréninků</h3>
                 <p>60 minut • platnost 3 měsíce</p>
             </div>
-
             <strong>8 500 Kč</strong>
-
         </div>
 
     </section>
 
 
-    <!-- =================================
-         6. KONTAKT
-    ================================== -->
+    <!-- 6. KONTAKT -->
 
     <section class="contact" id="kontakt">
 
@@ -497,8 +475,6 @@
         </div>
 
         <div class="contact-content">
-
-            <!-- Kontaktní údaje -->
 
             <div class="contact-info">
 
@@ -526,8 +502,6 @@
 
             </div>
 
-
-            <!-- Kontaktní formulář -->
 
             <form class="contact-form">
 
@@ -587,9 +561,7 @@
     </section>
 
 
-    <!-- =================================
-         7. PATIČKA
-    ================================== -->
+    <!-- 7. PATIČKA -->
 
     <footer class="footer">
 

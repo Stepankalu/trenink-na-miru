@@ -1,4 +1,3 @@
-
 /* =========================================
    1. ZÁKLADNÍ NASTAVENÍ
 ========================================= */
@@ -44,8 +43,7 @@ a {
 #cenik,
 #trenink,
 #omne,
-#kontakt,
-#recenze {
+#kontakt {
     scroll-margin-top: 100px;
 }
 
@@ -60,13 +58,11 @@ a {
     z-index: 1000;
 
     display: grid;
-    grid-template-columns: minmax(260px, auto) minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: auto auto minmax(0, 1fr);
     align-items: center;
-    column-gap: clamp(25px, 3vw, 50px);
-    row-gap: 5px;
+    gap: clamp(16px, 2vw, 30px);
 
-    padding: 18px 0 16px;
+    padding: clamp(16px, 1.4vw, 22px) 0 clamp(12px, 1vw, 16px);
     margin-bottom: 14px;
 
     background-color: var(--cream);
@@ -80,46 +76,37 @@ a {
     letter-spacing: 2.5px;
 }
 
-.main-nav .logo {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-
-    font-size: clamp(19px, 1.55vw, 25px);
+.logo {
+    font-size: clamp(18px, 1.55vw, 23px);
     white-space: nowrap;
 }
 
 .nav-tagline {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-
+    justify-self: center;
     margin: 0;
+
     color: #80634F;
-    font-size: clamp(12px, 0.9vw, 14px);
-    letter-spacing: 1.5px;
+    font-size: clamp(14px, 1.15vw, 18px);
     font-weight: normal;
+    letter-spacing: 0.02em;
+    text-align: center;
     white-space: nowrap;
 }
 
 .nav-links {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    justify-self: end;
-
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-self: end;
     flex-wrap: nowrap;
-    gap: clamp(13px, 1.45vw, 25px);
+    gap: clamp(12px, 1.5vw, 26px);
 
-    min-width: 0;
+    white-space: nowrap;
 }
 
 .nav-links a {
     color: var(--dark);
     text-decoration: none;
-    font-size: clamp(13px, 0.95vw, 16px);
+    font-size: clamp(13px, 0.95vw, 17px);
     white-space: nowrap;
     transition: color 0.2s ease;
 }
@@ -132,6 +119,45 @@ a {
 
 .mobile-menu {
     display: none;
+}
+
+
+/* Užší desktop – motto pod logem */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .main-nav {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 24px;
+        row-gap: 5px;
+    }
+
+    .main-nav .logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .main-nav .nav-tagline {
+        display: block;
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .main-nav .nav-links {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        justify-self: end;
+        align-self: center;
+        gap: 15px;
+    }
+
+    .main-nav .nav-links a {
+        font-size: 14px;
+    }
 }
 
 
@@ -166,6 +192,8 @@ a {
     height: 100%;
     max-width: none;
     object-fit: cover;
+
+    /* Desktop: posunutí fotky nahoru, aby byl vidět obličej */
     object-position: center 0%;
 }
 
@@ -226,6 +254,9 @@ a {
     line-height: 1.5;
 }
 
+
+/* Hlavní argumenty */
+
 .hero-features {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -262,6 +293,9 @@ a {
     line-height: 1.5;
 }
 
+
+/* Tlačítko */
+
 .hero-button {
     display: inline-flex;
     align-items: center;
@@ -291,6 +325,9 @@ a {
     line-height: 1;
 }
 
+
+/* Motto pod bannerem – pokud je v HTML */
+
 .hero-bottom-label {
     display: block;
     width: 100%;
@@ -306,12 +343,77 @@ a {
 }
 
 
+/* Tablet */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+
+    .hero {
+        min-height: clamp(520px, 58vw, 620px);
+        padding: 42px clamp(30px, 4vw, 48px);
+    }
+
+    .hero-background {
+        object-position: center 0%;
+    }
+
+    .hero-content {
+        max-width: 76%;
+    }
+
+    .hero h1 {
+        font-size: clamp(54px, 7vw, 76px);
+        white-space: normal;
+    }
+
+    .hero-description {
+        max-width: 540px;
+        font-size: clamp(19px, 2vw, 22px);
+    }
+
+    .hero-features {
+        max-width: 650px;
+        gap: 17px 20px;
+    }
+
+    .hero-feature p {
+        font-size: clamp(14px, 1.7vw, 17px);
+    }
+
+    .hero::before {
+        background: linear-gradient(
+            90deg,
+            rgba(53, 36, 27, 0.94) 0%,
+            rgba(53, 36, 27, 0.82) 48%,
+            rgba(53, 36, 27, 0.38) 100%
+        );
+    }
+}
+
+
+/* Široký desktop */
+
+@media (min-width: 1100px) {
+
+    .hero-content {
+        max-width: min(68%, 820px);
+    }
+
+    .hero-background {
+        object-position: center 0%;
+    }
+
+    .hero h1 {
+        font-size: clamp(72px, 6.2vw, 100px);
+    }
+}
+
+
 /* =========================================
    4. CENÍK
 ========================================= */
 
 .pricing {
-    margin-top: 35px;
+    margin-top: 55px;
 }
 
 .pricing-heading {
@@ -348,6 +450,7 @@ a {
     border: 1px solid var(--brown-light);
     border-radius: 14px;
 
+    cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -376,9 +479,11 @@ a {
 .price-item strong {
     flex-shrink: 0;
     padding: 8px 14px;
+
     border-radius: 25px;
     background-color: #F0E0D3;
     color: #875D43;
+
     font-family: Georgia, serif;
     font-size: 21px;
     white-space: nowrap;
@@ -413,7 +518,7 @@ a {
 ========================================= */
 
 .training {
-    margin-top: 40px;
+    margin-top: 75px;
 }
 
 .training-heading {
@@ -442,7 +547,6 @@ a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    align-items: stretch;
 }
 
 .training-card {
@@ -461,7 +565,6 @@ a {
 
 .training-image {
     position: relative;
-    flex-shrink: 0;
 }
 
 .training-image img,
@@ -521,6 +624,9 @@ a {
     font-weight: normal;
 }
 
+
+/* Nadpisy a popisy karet */
+
 .training-card h3 {
     min-height: 57px;
     margin: 26px 20px 12px;
@@ -538,6 +644,9 @@ a {
     font-size: 16px;
     line-height: 1.5;
 }
+
+
+/* Seznam výhod */
 
 .training-card ul {
     margin: 18px 20px 0;
@@ -573,12 +682,15 @@ a {
     font-size: 12px;
 }
 
+
+/* Cenový / informační štítek */
+
 .training-card > strong {
     display: inline-block;
     align-self: flex-start;
     flex-shrink: 0;
 
-    margin: auto 20px 16px;
+    margin: 16px 20px;
     padding: 7px 15px;
 
     border-radius: 25px;
@@ -588,6 +700,9 @@ a {
     font-size: 13px;
     line-height: 1.25;
 }
+
+
+/* Tlačítka zarovnaná dole */
 
 .training-card .training-button {
     display: block;
@@ -607,6 +722,15 @@ a {
     text-decoration: none;
 
     transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.training-card .training-button:hover {
+    background-color: #535F37;
+    transform: translateY(-2px);
+}
+.training-card .training-button:hover {
+    background-color: #535F37;
+    transform: translateY(-2px);
 }
 
 
@@ -855,7 +979,7 @@ a {
 
 
 /* =========================================
-   BLOG – SAMOSTATNÁ STRÁNKA
+   7. BLOG – SAMOSTATNÁ STRÁNKA
 ========================================= */
 
 .blog-page {
@@ -994,6 +1118,9 @@ a {
     transform: translateY(-2px);
 }
 
+
+/* Blog – tablet */
+
 @media (min-width: 768px) and (max-width: 1099px) {
 
     .blog-intro {
@@ -1004,8 +1131,10 @@ a {
         max-width: 700px;
         padding: 30px;
     }
-
 }
+
+
+/* Blog – mobil */
 
 @media (max-width: 767px) {
 
@@ -1074,12 +1203,11 @@ a {
         padding: 13px 15px;
         text-align: center;
     }
-
 }
 
 
 /* =========================================
-   7. KONTAKT
+   8. KONTAKT
 ========================================= */
 
 .contact {
@@ -1155,6 +1283,9 @@ a {
     text-decoration: underline;
 }
 
+
+/* Formulář */
+
 .contact-form {
     padding: 28px;
     background-color: var(--card);
@@ -1175,6 +1306,7 @@ a {
 }
 
 .form-group input,
+.form-group select,
 .form-group textarea {
     width: 100%;
     padding: 13px 15px;
@@ -1188,12 +1320,24 @@ a {
     font-size: 14px;
 }
 
+.form-group select {
+    min-height: 48px;
+    padding-right: 42px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23687447' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+}
+
 .form-group textarea {
     min-height: 130px;
     resize: vertical;
 }
 
 .form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
     outline: 2px solid var(--brown);
     outline-offset: 2px;
@@ -1220,7 +1364,7 @@ a {
 
 
 /* =========================================
-   8. RECENZE
+   9. RECENZE
 ========================================= */
 
 .reviews {
@@ -1346,9 +1490,7 @@ a {
 }
 
 
-/* =========================================
-   RECENZE – TABLET
-========================================= */
+/* Recenze – tablet */
 
 @media (min-width: 768px) and (max-width: 1099px) {
 
@@ -1361,13 +1503,10 @@ a {
         width: calc((100% - 18px) / 2);
         justify-self: center;
     }
-
 }
 
 
-/* =========================================
-   RECENZE – MOBILNÍ KARUSEL
-========================================= */
+/* Recenze – mobilní karusel */
 
 @media (max-width: 767px) {
 
@@ -1420,12 +1559,11 @@ a {
     .review-placeholder {
         font-size: 16px;
     }
-
 }
 
 
 /* =========================================
-   9. PATIČKA
+   10. PATIČKA
 ========================================= */
 
 .footer {
@@ -1507,7 +1645,7 @@ a {
 
 
 /* =========================================
-   PLOVOUCÍ TLAČÍTKO ZPĚT NAHORU
+   11. PLOVOUCÍ TLAČÍTKO ZPĚT NAHORU
 ========================================= */
 
 .back-to-top {
@@ -1546,204 +1684,40 @@ a {
     font-size: 13px;
 }
 
-@media (max-width: 767px) {
-
-    .back-to-top {
-        right: 14px;
-        bottom: 16px;
-        gap: 8px;
-        padding: 12px 16px;
-        font-size: 19px;
-    }
-
-    .back-to-top span {
-        font-size: 12px;
-    }
-
-}
-
 
 /* =========================================
-   10. TABLET
+   12. TABLET
 ========================================= */
 
-@media (min-width: 768px) and (max-width: 1099px) {
-
-    /* Navigace */
+@media (min-width: 768px) and (max-width: 1023px) {
 
     .main-nav {
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto auto;
-        column-gap: 16px;
-        row-gap: 7px;
-        padding: 15px 0 12px;
+        gap: 18px;
     }
 
-    .main-nav .logo {
-        grid-column: 1;
-        grid-row: 1;
-        font-size: 19px;
+    .nav-tagline {
+        display: none;
     }
 
-    .main-nav .nav-tagline {
-        grid-column: 1;
-        grid-row: 2;
-        display: block;
-        justify-self: start;
-        font-size: 11px;
-        letter-spacing: 1.2px;
+    body {
+        padding: 0 clamp(22px, 4vw, 42px);
+    }
+
+    .logo {
+        font-size: 18px;
     }
 
     .nav-links {
-        display: none;
+        gap: clamp(14px, 1.8vw, 20px);
     }
 
-    .main-nav .mobile-menu {
-        grid-column: 2;
-        grid-row: 1;
-        display: block;
-        position: relative;
-        justify-self: end;
-    }
-
-    .mobile-menu summary {
-        display: block;
-        list-style: none;
-        cursor: pointer;
-        font-size: 28px;
-        line-height: 1;
-    }
-
-    .mobile-menu summary::-webkit-details-marker {
-        display: none;
-    }
-
-    .mobile-links {
-        position: absolute;
-        top: 42px;
-        right: 0;
-        z-index: 1001;
-
-        display: flex;
-        flex-direction: column;
-        gap: 17px;
-
-        width: 220px;
-        padding: 20px;
-
-        background-color: var(--card);
-        border: 1px solid var(--brown-light);
-        border-radius: 12px;
-        box-shadow: 0 8px 20px rgba(23, 21, 20, 0.08);
-    }
-
-    .mobile-links a {
-        color: var(--dark);
+    .nav-links a {
         font-size: 14px;
-        text-decoration: none;
     }
-
-
-    /* Banner */
-
-    .hero {
-        min-height: clamp(520px, 58vw, 620px);
-        padding: 42px clamp(30px, 4vw, 48px);
-    }
-
-    .hero-background {
-        object-position: center 0%;
-    }
-
-    .hero-content {
-        max-width: 76%;
-    }
-
-    .hero h1 {
-        font-size: clamp(54px, 7vw, 76px);
-        white-space: normal;
-    }
-
-    .hero-description {
-        max-width: 540px;
-        font-size: clamp(19px, 2vw, 22px);
-    }
-
-    .hero-features {
-        max-width: 650px;
-        gap: 17px 20px;
-    }
-
-    .hero-feature p {
-        font-size: clamp(14px, 1.7vw, 17px);
-    }
-
-    .hero::before {
-        background: linear-gradient(
-            90deg,
-            rgba(53, 36, 27, 0.94) 0%,
-            rgba(53, 36, 27, 0.82) 48%,
-            rgba(53, 36, 27, 0.38) 100%
-        );
-    }
-
-
-    /* Možnosti tréninku – tři karty vedle sebe */
 
     .training-cards {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .training-card {
-        min-width: 0;
-    }
-
-    .training-image img,
-    .training-card > img {
-        height: 155px;
-    }
-
-    .training-card h3 {
-        min-height: 52px;
-        margin: 24px 14px 10px;
-        font-size: 19px;
-    }
-
-    .training-card p {
-        min-height: 63px;
-        margin: 0 14px 14px;
-        font-size: 14px;
-    }
-
-    .training-card ul {
-        margin: 14px 14px 0;
-    }
-
-    .training-card li {
-        margin-bottom: 9px;
-        padding-left: 23px;
-        font-size: 13px;
-        line-height: 1.45;
-    }
-
-    .training-card li::before {
-        width: 17px;
-        height: 17px;
-        font-size: 11px;
-    }
-
-    .training-card > strong {
-        margin: auto 14px 14px;
-        padding: 7px 12px;
-        font-size: 11px;
-    }
-
-    .training-card .training-button {
-        width: calc(100% - 28px);
-        margin: auto 14px 0;
-        padding: 12px 8px;
-        font-size: 13px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .training-extra {
@@ -1783,24 +1757,18 @@ a {
     }
 
     .about-icon {
-        width: 42px;
-        height: 42px;
-    }
-
-    .about-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 46px;
+        height: 46px;
     }
 
     .about-item-heading h3 {
         font-size: 14px;
     }
-
 }
 
 
 /* =========================================
-   11. MOBIL
+   13. MOBIL
 ========================================= */
 
 @media (max-width: 767px) {
@@ -1808,6 +1776,7 @@ a {
     body {
         padding: 0 20px;
     }
+
 
     /* Navigace */
 
@@ -1821,10 +1790,10 @@ a {
         grid-template-rows: auto auto;
         align-items: center;
         column-gap: 16px;
-        row-gap: 7px;
+        row-gap: 9px;
 
         margin: 0 -20px 16px;
-        padding: 15px 20px 12px;
+        padding: 16px 20px 12px;
 
         background-color: var(--cream);
     }
@@ -1850,14 +1819,15 @@ a {
     .main-nav .nav-tagline {
         grid-column: 1 / -1;
         grid-row: 2;
-        justify-self: start;
+        justify-self: center;
 
         display: block;
         margin: 0;
 
         color: #80634F;
-        font-size: 11px;
-        letter-spacing: 1.2px;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-align: center;
         white-space: normal;
     }
 
@@ -1887,7 +1857,7 @@ a {
         flex-direction: column;
         gap: 17px;
 
-        width: 220px;
+        width: 205px;
         padding: 20px;
 
         background-color: var(--card);
@@ -1907,12 +1877,13 @@ a {
 
     .hero {
         min-height: 650px;
-        padding: 45px 26px;
+        padding: 45px 26px 45px;
         align-items: center;
     }
 
     .hero-background {
-        object-position: center 0%;
+        /* Mobilní výřez ponecháváme tak, jak se osvědčil */
+        object-position: center 25%;
     }
 
     .hero::before {
@@ -1958,6 +1929,7 @@ a {
     .hero-features {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 12px;
+
         margin-top: 24px;
         padding-top: 18px;
     }
@@ -2070,12 +2042,6 @@ a {
         gap: 20px;
     }
 
-    .training-card:nth-child(3) {
-        grid-column: auto;
-        width: 100%;
-        justify-self: stretch;
-    }
-
     .training-image img,
     .training-card > img {
         height: 190px;
@@ -2087,12 +2053,6 @@ a {
 
     .training-card li {
         font-size: 16px;
-    }
-
-    .training-card > strong {
-        margin: 12px 20px 16px;
-        padding: 7px 14px;
-        font-size: 13px;
     }
 
     .training-card .training-button {
@@ -2130,8 +2090,7 @@ a {
     /* O mně */
 
     .about {
-        width: 100%;
-        margin: 50px auto 35px;
+        margin: 60px auto;
     }
 
     .about-heading {
@@ -2175,22 +2134,18 @@ a {
     }
 
     .about-item-heading {
-        gap: 12px;
+        gap: 13px;
         margin-bottom: 16px;
     }
 
     .about-icon {
-        width: 44px;
-        height: 44px;
-    }
-
-    .about-icon svg {
-        width: 23px;
-        height: 23px;
+        width: 52px;
+        height: 52px;
+        font-size: 25px;
     }
 
     .about-item-heading h3 {
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .about-item p,
@@ -2203,8 +2158,7 @@ a {
     /* Kontakt */
 
     .contact {
-        width: 100%;
-        margin: 35px auto 80px;
+        margin: 60px auto;
     }
 
     .contact-heading {
@@ -2235,6 +2189,7 @@ a {
     }
 
     .form-group input,
+    .form-group select,
     .form-group textarea {
         font-size: 14px;
     }
@@ -2248,14 +2203,13 @@ a {
     /* Patička */
 
     .footer {
-        margin-top: 35px;
-        padding: 22px 0 12px;
+        margin-top: 60px;
+        padding-top: 30px;
     }
 
     .footer-content {
         grid-template-columns: 1fr 1fr;
-        gap: 20px 14px;
-        padding-bottom: 18px;
+        gap: 28px 20px;
     }
 
     .footer-brand {
@@ -2263,41 +2217,27 @@ a {
     }
 
     .footer-logo {
-        font-size: 15px;
-    }
-
-    .footer-brand p {
-        max-width: 320px;
-        font-size: 12px;
-        line-height: 1.5;
-    }
-
-    .footer-navigation,
-    .footer-social {
-        gap: 7px;
-    }
-
-    .footer-navigation h3,
-    .footer-social h3 {
         font-size: 16px;
-        margin-bottom: 4px;
-    }
-
-    .footer-navigation a,
-    .footer-social a {
-        font-size: 12px;
     }
 
     .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
-        padding-top: 12px;
+        gap: 12px;
     }
-
-    .footer-bottom p,
-    .footer-bottom a {
-        font-size: 11px;
-    }
-
 }
+
+/* Vycentrování motta v mobilní navigaci */
+
+@media (max-width: 767px) {
+    .main-nav p {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+}
+

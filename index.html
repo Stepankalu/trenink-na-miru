@@ -5,24 +5,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Osobní tréninky na míru v Praze a okolí. Individuální přístup, síla, kondice a zdravější pohyb s Klárkou.">
     <title>Trénink na míru | Osobní trenérka</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- 1. NAVIGACE -->
+    <!-- NAVIGACE -->
+    <nav class="main-nav" aria-label="Hlavní navigace">
 
-    <nav class="main-nav">
         <a href="#uvod" class="logo">TRÉNINK NA MÍRU</a>
 
-        <p class="header-motto">POHYB, KTERÝ DÁVÁ SMYSL</p>
+        <p class="nav-tagline">POHYB, KTERÝ DÁVÁ SMYSL</p>
 
         <div class="nav-links">
             <a href="#uvod">Úvod</a>
             <a href="#trenink">Možnosti tréninku</a>
             <a href="#omne">O mně</a>
             <a href="#cenik">Ceník</a>
+            <a href="#recenze">Recenze</a>
+            <a href="blog.html">Blog</a>
             <a href="#kontakt">Kontakt</a>
         </div>
 
@@ -33,14 +36,16 @@
                 <a href="#trenink">Možnosti tréninku</a>
                 <a href="#omne">O mně</a>
                 <a href="#cenik">Ceník</a>
+                <a href="#recenze">Recenze</a>
+                <a href="blog.html">Blog</a>
                 <a href="#kontakt">Kontakt</a>
             </div>
         </details>
+
     </nav>
 
 
-    <!-- 2. ÚVODNÍ BANNER -->
-
+    <!-- ÚVODNÍ BANNER -->
     <header class="hero" id="uvod">
 
         <img
@@ -95,10 +100,11 @@
 
         </div>
 
-        </header>
+    </header>
 
 
-    <!-- 3. MOŽNOSTI TRÉNINKU -->
+    <!-- MOŽNOSTI TRÉNINKU -->
+    <main>
 
     <section class="training" id="trenink">
 
@@ -109,8 +115,7 @@
 
         <div class="training-cards">
 
-            <!-- Future Fitness -->
-
+            <!-- FITNESS CENTRUM -->
             <article class="training-card">
 
                 <div class="training-image">
@@ -129,7 +134,7 @@
 
                 <h3>Future Fitness Dobřejovice</h3>
 
-                <p>Primární místo tréninků</p>
+                <p>Trénink v moderním a plně vybaveném fitness centru.</p>
 
                 <ul>
                     <li>moderní, plně vybavené fitness centrum</li>
@@ -138,15 +143,18 @@
                     <li>možnost využití MultiSport</li>
                 </ul>
 
-                <a href="#kontakt" class="contact-button training-button">
+                <a
+                    href="#kontakt"
+                    class="contact-button training-button"
+                    data-training="Jednorázový osobní trénink"
+                >
                     Objednat trénink →
                 </a>
 
             </article>
 
 
-            <!-- Venkovní workout -->
-
+            <!-- VENKOVNÍ WORKOUT -->
             <article class="training-card">
 
                 <div class="training-image">
@@ -164,10 +172,10 @@
 
                 <h3>Venkovní workout</h3>
 
-                <p>Trénink na čerstvém vzduchu.</p>
+                <p>Trénink na čerstvém vzduchu, přizpůsobený tvým možnostem.</p>
 
                 <ul>
-                    <li>síla, kondice, mobilita</li>
+                    <li>síla, kondice a mobilita</li>
                     <li>cvičení s vlastní vahou</li>
                     <li>ideální v teplejším období</li>
                     <li>lokalita podle domluvy</li>
@@ -175,15 +183,18 @@
 
                 <strong>BEZ PŘÍPLATKU</strong>
 
-                <a href="#kontakt" class="contact-button training-button">
+                <a
+                    href="#kontakt"
+                    class="contact-button training-button"
+                    data-training="Jednorázový osobní trénink"
+                >
                     Objednat trénink →
                 </a>
 
             </article>
 
 
-            <!-- Online trénink -->
-
+            <!-- ONLINE TRÉNINK -->
             <article class="training-card">
 
                 <div class="training-image">
@@ -202,6 +213,8 @@
 
                 <h3>Online trénink</h3>
 
+                <p>Individuální plán, se kterým můžeš cvičit odkudkoliv.</p>
+
                 <ul>
                     <li>individuální plán na 4 týdny</li>
                     <li>úvodní konzultace</li>
@@ -211,7 +224,11 @@
 
                 <strong>Od 1 490 Kč</strong>
 
-                <a href="#kontakt" class="contact-button training-button">
+                <a
+                    href="#kontakt"
+                    class="contact-button training-button"
+                    data-training="Individuální tréninkový plán (online)"
+                >
                     Objednat online trénink →
                 </a>
 
@@ -220,8 +237,7 @@
         </div>
 
 
-        <!-- Individuální dojezd -->
-
+        <!-- INDIVIDUÁLNÍ DOJÍŽDĚNÍ -->
         <div class="training-extra">
 
             <div class="extra-icon">
@@ -254,132 +270,130 @@
     </section>
 
 
-    <!-- 4. O MNĚ -->
+    <!-- O MNĚ -->
+    <section class="about" id="omne">
 
-<section class="about" id="omne">
-
-    <div class="about-heading">
-        <h2>O mně</h2>
-    </div>
-
-    <div class="about-profile">
-
-        <div class="about-photo">
-            <img src="images/omne.jpg" alt="Osobní portrét trenérky">
+        <div class="about-heading">
+            <h2>O mně</h2>
         </div>
 
-        <div class="about-intro">
+        <div class="about-profile">
 
-            <p class="eyebrow">POZNEJ SVOU TRENÉRKU</p>
+            <div class="about-photo">
+                <img src="images/omne.jpg" alt="Portrét osobní trenérky Klárky">
+            </div>
 
-            <h3>Ahoj, já jsem Klárka</h3>
+            <div class="about-intro">
 
-            <p>
-                [Prostor pro osobní představení trenérky.
-                Jak se dostala ke sportu, proč se rozhodla
-                věnovat trénování a co ji na této práci baví.]
-            </p>
+                <p class="eyebrow">POZNEJ SVOU TRENÉRKU</p>
 
-            <p>
-                [Další osobní informace, které ji vystihují
-                a pomohou návštěvníkům ji lépe poznat.]
-            </p>
+                <h3>Ahoj, já jsem Klárka</h3>
+
+                <p>
+                    [Prostor pro osobní představení trenérky.
+                    Jak se dostala ke sportu, proč se rozhodla
+                    věnovat trénování a co ji na této práci baví.]
+                </p>
+
+                <p>
+                    [Další osobní informace, které ji vystihují
+                    a pomohou návštěvníkům ji lépe poznat.]
+                </p>
+
+            </div>
 
         </div>
 
-    </div>
+
+        <div class="about-info">
+
+            <article class="about-item">
+
+                <div class="about-item-heading">
+
+                    <span class="about-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 9 12 4l10 5-10 5L2 9Z"/>
+                            <path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>
+                            <path d="M22 9v6"/>
+                        </svg>
+                    </span>
+
+                    <h3>Vzdělání a přístup</h3>
+
+                </div>
+
+                <p>
+                    Vystudovala jsem bakalářský obor VŠTVS Palestra –
+                    sportovní diagnostika a výživové poradenství,
+                    mám fitness kurz pod MŠMT. Sama aktivně sportuji –
+                    fitness, vytrvalostní běh, jezdectví.
+                    Vzdělávám se dále na workshopech, jako je
+                    obezitologie, atletický kurz, kondiční příprava,
+                    fyzio cvičení atd.
+                </p>
+
+            </article>
 
 
-    <div class="about-info">
+            <article class="about-item">
 
-        <article class="about-item">
+                <div class="about-item-heading">
 
-            <div class="about-item-heading">
+                    <span class="about-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                        </svg>
+                    </span>
 
-                <span class="about-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M2 9 12 4l10 5-10 5L2 9Z"/>
-                        <path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>
-                        <path d="M22 9v6"/>
-                    </svg>
-                </span>
+                    <h3>Můj cíl</h3>
 
-                <h3>Vzdělání a přístup</h3>
+                </div>
 
-            </div>
+                <p>
+                    Předávat správné pohybové návyky do života.
+                    Pomoci ti naučit se dobře a efektivně hýbat,
+                    osvojit si základní pohybové vzorce, budovat
+                    sílu a kondici a cítit se lépe ve svém těle.
+                    Tréninky přizpůsobuji individuálním potřebám –
+                    ať už začínáš, nebo se chceš zdokonalovat
+                    a posouvat dál kvůli sobě, nebo svému sportu.
+                </p>
 
-            <p>
-                Vystudovala jsem bakalářský obor VŠTVS Palestra –
-                sportovní diagnostika a výživové poradenství,
-                mám fitness kurz pod MŠMT. Sama aktivně sportuji –
-                fitness, vytrvalostní běh, jezdectví.
-                Vzdělávám se dále na workshopech, jako je
-                obezitologie, atletický kurz, kondiční příprava,
-                fyzio cvičení atd.
-            </p>
-
-        </article>
+            </article>
 
 
-        <article class="about-item">
+            <article class="about-item">
 
-            <div class="about-item-heading">
+                <div class="about-item-heading">
 
-                <span class="about-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
-                    </svg>
-                </span>
+                    <span class="about-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="12" cy="12" r="1.5"/>
+                        </svg>
+                    </span>
 
-                <h3>Můj cíl</h3>
+                    <h3>Pro koho je trénink?</h3>
 
-            </div>
+                </div>
 
-            <p>
-                Předávat správné pohybové návyky do života.
-                Pomoci ti naučit se dobře a efektivně hýbat,
-                osvojit si základní pohybové vzorce, budovat
-                sílu a kondici a cítit se lépe ve svém těle.
-                Tréninky přizpůsobuji individuálním potřebám –
-                ať už začínáš, nebo se chceš zdokonalovat
-                a posouvat dál kvůli sobě, nebo svému sportu.
-            </p>
+                <ul>
+                    <li>začátečníky, kteří se chtějí naučit základy</li>
+                    <li>pokročilé, kteří chtějí posunout svůj výkon</li>
+                    <li>rekreační sportovce i závodníky</li>
+                    <li>ty, kteří chtějí zlepšit pohyb, sílu, kondici a celkovou fyzickou zdatnost</li>
+                </ul>
 
-        </article>
+            </article>
 
+        </div>
 
-        <article class="about-item">
-
-            <div class="about-item-heading">
-
-                <span class="about-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <circle cx="12" cy="12" r="5"/>
-                        <circle cx="12" cy="12" r="1.5"/>
-                    </svg>
-                </span>
-
-                <h3>Pro koho je trénink?</h3>
-
-            </div>
-
-            <ul>
-                <li>začátečníky, kteří se chtějí naučit základy</li>
-                <li>pokročilé, kteří chtějí posunout svůj výkon</li>
-                <li>rekreační sportovce i závodníky</li>
-                <li>ty, kteří chtějí zlepšit pohyb, sílu, kondici a celkovou fyzickou zdatnost</li>
-            </ul>
-
-        </article>
-
-    </div>
-
-</section>
+    </section>
 
 
-    <!-- 5. CENÍK TRÉNINKŮ -->
-
+    <!-- CENÍK -->
     <section class="pricing" id="cenik">
 
         <div class="pricing-heading">
@@ -387,11 +401,12 @@
 
             <p>
                 Individuální přístup a trénink podle tvých cílů.
+                Vyber si službu a můžeš rovnou odeslat nezávaznou poptávku.
             </p>
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Úvodní konzultace">
             <div class="price-description">
                 <h3>Úvodní konzultace</h3>
                 <p>Telefonicky • cca 10 minut</p>
@@ -400,7 +415,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="První zkušební trénink">
             <div class="price-description">
                 <h3>První zkušební trénink</h3>
                 <p>60 minut • seznámení a základní diagnostika</p>
@@ -409,7 +424,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Jednorázový osobní trénink">
             <div class="price-description">
                 <h3>Jednorázový osobní trénink</h3>
                 <p>60 minut • trénink na míru podle tvých cílů</p>
@@ -418,7 +433,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Trénink ve dvojici">
             <div class="price-description">
                 <h3>Trénink ve dvojici</h3>
                 <p>60 minut • trénink ve dvou</p>
@@ -427,7 +442,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Individuální tréninkový plán (online)">
             <div class="price-description">
                 <h3>Individuální tréninkový plán (online)</h3>
                 <p>
@@ -439,7 +454,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Balíček 5 tréninků">
             <div class="price-description">
                 <h3>Balíček 5 tréninků</h3>
                 <p>60 minut • platnost 3 měsíce</p>
@@ -448,7 +463,7 @@
         </div>
 
 
-        <div class="price-item">
+        <div class="price-item" data-training="Balíček 10 tréninků">
             <div class="price-description">
                 <h3>Balíček 10 tréninků</h3>
                 <p>60 minut • platnost 3 měsíce</p>
@@ -459,13 +474,95 @@
     </section>
 
 
-    <!-- 6. KONTAKT -->
+    <!-- RECENZE -->
+    <section class="reviews" id="recenze">
 
+        <div class="reviews-heading">
+            <p class="eyebrow">ZKUŠENOSTI KLIENTŮ</p>
+            <h2>Řekli o mně</h2>
+
+            <p>
+                Každý pokrok začíná prvním krokem.
+                A zkušenosti klientů jsou tou nejlepší inspirací.
+            </p>
+        </div>
+
+        <div class="reviews-grid">
+
+            <article class="review-card">
+        <span class="review-quote" aria-hidden="true">„</span>
+
+        <div class="review-content">
+            <p class="review-placeholder">
+                Na první zkušenosti a příběhy klientů právě čekáme.
+                Brzy tu najdeš jejich dojmy a zkušenosti z tréninků.
+            </p>
+        </div>
+
+        <div class="review-author">
+            <span class="review-avatar" aria-hidden="true">01</span>
+            <div>
+                <strong>Vaše zkušenosti</strong>
+                <span>Již brzy</span>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- RECENZE 2 -->
+    <article class="review-card">
+        <span class="review-quote" aria-hidden="true">„</span>
+
+        <div class="review-content">
+            <p class="review-placeholder">
+                Každý trénink je jiný a každý pokrok se počítá.
+                Těšíme se, až se s tebou podělíme o další příběhy.
+            </p>
+        </div>
+
+        <div class="review-author">
+            <span class="review-avatar" aria-hidden="true">02</span>
+            <div>
+                <strong>Vaše zkušenosti</strong>
+                <span>Již brzy</span>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- RECENZE 3 -->
+        <article class="review-card">
+            <span class="review-quote" aria-hidden="true">„</span>
+
+            <div class="review-content">
+                <p class="review-placeholder">
+                    Síla, sebevědomí a radost z pohybu.
+                    Brzy tu přibudou zkušenosti těch, kteří se rozhodli začít.
+                </p>
+            </div>
+
+            <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">03</span>
+                <div>
+                    <strong>Vaše zkušenosti</strong>
+                    <span>Již brzy</span>
+                </div>
+            </div>
+        </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- KONTAKT -->
     <section class="contact" id="kontakt">
 
         <div class="contact-heading">
             <p class="eyebrow">JSEM TU PRO TEBE</p>
             <h2>Pojďme se domluvit na tréninku</h2>
+
             <p>
                 Máš otázky nebo se chceš objednat na první trénink?
                 Napiš mi a společně najdeme cestu.
@@ -512,6 +609,7 @@
                         id="name"
                         name="name"
                         placeholder="Jak ti mám říkat?"
+                        autocomplete="name"
                         required
                     >
                 </div>
@@ -523,18 +621,24 @@
                         id="email"
                         name="email"
                         placeholder="Tvůj e-mail"
+                        autocomplete="email"
                         required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="subject">Předmět</label>
-                    <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        placeholder="O jaký trénink máš zájem?"
-                    >
+                    <label for="trainingType">O jaký trénink máš zájem?</label>
+
+                    <select id="trainingType" name="trainingType" required>
+                        <option value="" selected disabled>Vyber možnost</option>
+                        <option value="Úvodní konzultace">Úvodní konzultace</option>
+                        <option value="První zkušební trénink">První zkušební trénink</option>
+                        <option value="Jednorázový osobní trénink">Jednorázový osobní trénink</option>
+                        <option value="Trénink ve dvojici">Trénink ve dvojici</option>
+                        <option value="Individuální tréninkový plán (online)">Individuální tréninkový plán (online)</option>
+                        <option value="Balíček 5 tréninků">Balíček 5 tréninků</option>
+                        <option value="Balíček 10 tréninků">Balíček 10 tréninků</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -558,9 +662,10 @@
 
     </section>
 
+    </main>
 
-    <!-- 7. PATIČKA -->
 
+    <!-- PATIČKA -->
     <footer class="footer">
 
         <div class="footer-content">
@@ -584,6 +689,8 @@
                 <a href="#trenink">Možnosti tréninku</a>
                 <a href="#omne">O mně</a>
                 <a href="#cenik">Ceník</a>
+                <a href="#recenze">Recenze</a>
+                <a href="blog.html">Blog</a>
                 <a href="#kontakt">Kontakt</a>
             </div>
 
@@ -606,6 +713,10 @@
 
     </footer>
 
+    <a href="#uvod" class="back-to-top" aria-label="Zpět na začátek stránky">
+    ↑
+        <span>Zpět nahoru</span>
+    </a>
 
     <script src="script.js"></script>
 

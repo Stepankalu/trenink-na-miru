@@ -26,8 +26,11 @@ function Reviews() {
 
                     <div className="review-content">
                         <p className="review-placeholder">
-                            Na první zkušenosti a příběhy klientů právě čekáme.
-                            Brzy tu najdeš jejich dojmy a zkušenosti z tréninků.
+                        S tréninky pod vedením Kláry jsem velmi spokojený.
+                        Oceňuji především profesionální a zároveň přátelský přístup, individuální vedení a
+                        důraz na správnou techniku jednotlivých cviků.
+                        Tréninky mají smysl a probíhají v příjemné atmosféře.
+                        I když nás čeká ještě dost práce, za mě jednoznačně doporučuji. 😊
                         </p>
                     </div>
 
@@ -37,8 +40,8 @@ function Reviews() {
                         </span>
 
                         <div>
-                            <strong>Vaše zkušenosti</strong>
-                            <span>Již brzy</span>
+                            <strong>Tomáš Hrabal</strong>
+                            <span>Key Account manager</span>
                         </div>
                     </div>
 
@@ -54,8 +57,13 @@ function Reviews() {
 
                     <div className="review-content">
                         <p className="review-placeholder">
-                            Každý trénink je jiný a každý pokrok se počítá.
-                            Těšíme se, až se s tebou podělíme o další příběhy.
+                        Zatím mám za sebou jen jeden trénink s Klárkou, ale už při něm bylo vidět, že
+                        jí záleží na přípravě a že se snaží každého poznat, pochopit,
+                        co je jeho cílem, a najít cestu, jak ho k němu dovést.
+                        Provedla mě pár cviky, při kterých si udělala obrázek o mém
+                        současném stavu a zjistila, kolik práce ji bude stát mě dát dohromady. 😄
+                        Co se mi na Klárce líbí, je její přístup. Zajímá ji, proč k ní chodíte, čeho chcete dosáhnout a na čem potřebujete zapracovat. Nejde jí jen o to, abyste si odcvičili hodinu a šli domů.
+                        Celý trénink se nesl v přátelském duchu, ale zároveň vám Klárka nedá nic zadarmo, což mi vyhovuje. Jsem zvědavá, kam se společně posuneme, a těším se na další tréninky.
                         </p>
                     </div>
 

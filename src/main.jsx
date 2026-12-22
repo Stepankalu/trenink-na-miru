@@ -7,7 +7,12 @@ import App from './App.jsx'
 import Blog from './Blog.jsx'
 
 // Rozpoznání, kterou stránku má React zobrazit
-const isBlogPage = window.location.pathname.endsWith('/blog.html')
+const pathname = window.location.pathname
+
+const isBlogPage =
+    pathname.endsWith('/blog/') ||
+    pathname.endsWith('/blog') ||
+    pathname.endsWith('/blog.html')
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>

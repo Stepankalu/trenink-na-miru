@@ -2,15 +2,17 @@
 import './style.css'
 import Footer from './Footer.jsx'
 
+const baseUrl = import.meta.env.BASE_URL
+
 // =========================================
 // NAVIGACE BLOGU
 // =========================================
 
 function BlogNavigation() {
     return (
-        <nav className="main-nav" aria-label="Hlavní navigace">
+        <nav className="main-nav" aria-label="Hlavní navigace" id="top">
 
-            <a href="/index.html#uvod" className="logo">
+            <a href={`${baseUrl}#uvod`} className="logo">
                 TRÉNINK NA MÍRU
             </a>
 
@@ -19,26 +21,26 @@ function BlogNavigation() {
             </p>
 
             <div className="nav-links">
-                <a href="/index.html#uvod">Úvod</a>
-                <a href="/index.html#trenink">Možnosti tréninku</a>
-                <a href="/index.html#omne">O mně</a>
-                <a href="/index.html#cenik">Ceník</a>
-                <a href="/index.html#recenze">Recenze</a>
-                <a href="/blog.html" aria-current="page">Blog</a>
-                <a href="/index.html#kontakt">Kontakt</a>
+                <a href={`${baseUrl}#uvod`}>Úvod</a>
+                <a href={`${baseUrl}#trenink`}>Možnosti tréninku</a>
+                <a href={`${baseUrl}#omne`}>O mně</a>
+                <a href={`${baseUrl}#cenik`}>Ceník</a>
+                <a href={`${baseUrl}#recenze`}>Recenze</a>
+                <a href={`${baseUrl}blog/`} aria-current="page">Blog</a>
+                <a href={`${baseUrl}#kontakt`}>Kontakt</a>
             </div>
 
             <details className="mobile-menu">
                 <summary aria-label="Otevřít navigaci">☰</summary>
 
                 <div className="mobile-links">
-                    <a href="/index.html#uvod">Úvod</a>
-                    <a href="/index.html#trenink">Možnosti tréninku</a>
-                    <a href="/index.html#omne">O mně</a>
-                    <a href="/index.html#cenik">Ceník</a>
-                    <a href="/index.html#recenze">Recenze</a>
-                    <a href="/blog.html" aria-current="page">Blog</a>
-                    <a href="/index.html#kontakt">Kontakt</a>
+                    <a href={`${baseUrl}#uvod`}>Úvod</a>
+                    <a href={`${baseUrl}#trenink`}>Možnosti tréninku</a>
+                    <a href={`${baseUrl}#omne`}>O mně</a>
+                    <a href={`${baseUrl}#cenik`}>Ceník</a>
+                    <a href={`${baseUrl}#recenze`}>Recenze</a>
+                    <a href={`${baseUrl}blog/`} aria-current="page">Blog</a>
+                    <a href={`${baseUrl}#kontakt`}>Kontakt</a>
                 </div>
             </details>
 
@@ -78,7 +80,6 @@ function Blog() {
 
                 </section>
 
-
                 <section className="blog-coming-soon">
 
                     <div className="blog-coming-icon" aria-hidden="true">
@@ -104,7 +105,7 @@ function Blog() {
                     </span>
 
                     <a
-                        href="/index.html#kontakt"
+                        href={`${baseUrl}#kontakt`}
                         className="blog-contact-button"
                     >
                         Máš otázku? Napiš mi →
@@ -114,7 +115,7 @@ function Blog() {
 
             </main>
 
-            <Footer />
+            <Footer isBlog />
         </>
     )
 }

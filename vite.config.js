@@ -17,7 +17,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: resolve(process.cwd(), 'index.html'),
-                blog: resolve(process.cwd(), 'blog.html'),
+                blog: resolve(process.cwd(), 'blog/index.html'),
             },
         },
     },

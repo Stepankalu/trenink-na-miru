@@ -1,12 +1,17 @@
 
-function Footer() {
+function Footer({ isBlog = false }) {
+    const baseUrl = import.meta.env.BASE_URL
+
+    const homeLink = (section) =>
+        isBlog ? `${baseUrl}#${section}` : `#${section}`
+
     return (
         <footer className="footer">
 
             <div className="footer-content">
 
                 <div className="footer-brand">
-                    <a href="#uvod" className="footer-logo">
+                    <a href={homeLink('uvod')} className="footer-logo">
                         TRÉNINK NA MÍRU
                     </a>
 
@@ -19,13 +24,13 @@ function Footer() {
                 <div className="footer-navigation">
                     <h3>Rychlé odkazy</h3>
 
-                    <a href="#uvod">Úvod</a>
-                    <a href="#trenink">Možnosti tréninku</a>
-                    <a href="#omne">O mně</a>
-                    <a href="#cenik">Ceník</a>
-                    <a href="#recenze">Recenze</a>
-                    <a href="/blog.html">Blog</a>
-                    <a href="#kontakt">Kontakt</a>
+                    <a href={homeLink('uvod')}>Úvod</a>
+                    <a href={homeLink('trenink')}>Možnosti tréninku</a>
+                    <a href={homeLink('omne')}>O mně</a>
+                    <a href={homeLink('cenik')}>Ceník</a>
+                    <a href={homeLink('recenze')}>Recenze</a>
+                    <a href={`${baseUrl}blog/`}>Blog</a>
+                    <a href={homeLink('kontakt')}>Kontakt</a>
                 </div>
 
                 <div className="footer-social">
@@ -49,13 +54,13 @@ function Footer() {
             </div>
 
             <a
-                    href="#uvod"
-                    className="back-to-top"
-                    aria-label="Zpět na začátek stránky"
-                >
-                    ↑
-                    <span>Zpět nahoru</span>
-                </a>
+                href={isBlog ? '#top' : '#uvod'}
+                className="back-to-top"
+                aria-label="Zpět na začátek stránky"
+            >
+                ↑
+                <span>Zpět nahoru</span>
+            </a>
 
         </footer>
     )

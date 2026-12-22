@@ -22,7 +22,7 @@ function Navigation() {
                 <a href="#omne">O mně</a>
                 <a href="#cenik">Ceník</a>
                 <a href="#recenze">Recenze</a>
-                <a href="blog.html">Blog</a>
+                <a href={`${import.meta.env.BASE_URL}blog/`}>Blog</a>
                 <a href="#kontakt">Kontakt</a>
             </div>
 
@@ -34,7 +34,7 @@ function Navigation() {
                     <a href="#omne">O mně</a>
                     <a href="#cenik">Ceník</a>
                     <a href="#recenze">Recenze</a>
-                    <a href="blog.html">Blog</a>
+                    <a href={`${import.meta.env.BASE_URL}blog/`}>Blog</a>
                     <a href="#kontakt">Kontakt</a>
                 </div>
             </details>

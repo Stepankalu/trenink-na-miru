@@ -1036,9 +1036,7 @@ a {
     font-family: Georgia, serif;
     font-size: clamp(19px, 1.8vw, 24px);
     line-height: 1.5;
-}
-
-.blog-intro .blog-description {
+}.blog-intro .blog-description {
     max-width: 850px;
     margin: 0;
     font-size: 15px;
@@ -1457,7 +1455,9 @@ a {
 .review-content {
     flex: 1;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
     padding: 12px 0 22px;
 }
 
@@ -1468,6 +1468,200 @@ a {
     font-size: 17px;
     font-style: italic;
     line-height: 1.6;
+}
+
+
+/* Fotografie přímo v kartě recenze */
+.review-card-photo {
+    display: block;
+    width: 100%;
+    height: 110px;
+    margin-top: 12px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+
+/* Odkaz na celou recenzi */
+.review-toggle {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--olive);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.review-toggle:hover {
+    color: #535F37;
+}
+
+.review-toggle:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Pozadí pop-up okna */
+.review-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(23, 21, 20, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Samotné okno */
+.review-modal {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 45px;
+    background: var(--card);
+    border: 1px solid var(--brown-light);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.review-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--olive-light);
+    color: var(--olive);
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.review-modal-close:hover {
+    background: var(--olive);
+    color: white;
+}
+
+.review-modal .review-quote {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.review-modal-eyebrow {
+    margin: 0 0 10px;
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.review-modal h2 {
+    margin: 0 0 22px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.review-modal-text {
+    margin: 0;
+    color: #947F70;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.review-modal-author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--brown-light);
+}
+
+.review-modal-author strong {
+    font-size: 14px;
+}
+
+.review-modal-author span {
+    color: #947F70;
+    font-size: 12px;
+}
+
+.review-photo {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 22px;
+    border-radius: 12px;
+    object-fit: cover;
+}/* Pop-up na mobilu */
+@media (max-width: 767px) {
+    .review-modal {
+        padding: 35px 24px;
+        max-height: 88vh;
+    }
+
+    .review-modal h2 {
+        font-size: 25px;
+    }
+
+    .review-modal-text {
+        font-size: 16px;
+    }
+}
+
+/* Rozbalování recenzí */
+
+.review-toggle {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--olive);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.review-toggle:hover {
+    color: #535F37;
+}
+
+.review-toggle:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Fotografie u recenzí */
+
+.review-photo {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    margin-top: 16px;
+    border-radius: 12px;
+    object-fit: cover;
 }
 
 .review-author {
@@ -1498,6 +1692,15 @@ a {
 .review-author strong,
 .review-author div span {
     display: block;
+}
+
+
+.review-date {
+    display: block;
+    margin-top: 5px;
+    color: #947F70;
+    font-size: 11px;
+    font-weight: normal;
 }
 
 .review-author strong {

@@ -52,7 +52,7 @@ function Hero() {
         <header className="hero" id="uvod">
             <img
                 className="hero-background"
-                src="/images/klara-beh.jpg"
+                src={`${import.meta.env.BASE_URL}images/klara-beh.jpg`}
                 alt=""
                 aria-hidden="true"
             />
@@ -121,7 +121,7 @@ function Training({ onSelectTraining }) {
                 <article className="training-card">
                     <div className="training-image">
                         <img
-                            src="/images/fitness.jpg"
+                            src={`${import.meta.env.BASE_URL}images/fitness.jpg`}
                             alt="Fitness centrum Future Fitness"
                         />
 
@@ -159,7 +159,7 @@ function Training({ onSelectTraining }) {
                 <article className="training-card">
                     <div className="training-image">
                         <img
-                            src="/images/workout.jpg"
+                            src={`${import.meta.env.BASE_URL}images/workout.jpg`}
                             alt="Venkovní workoutové hřiště"
                         />
 
@@ -200,7 +200,7 @@ function Training({ onSelectTraining }) {
                 <article className="training-card">
                     <div className="training-image">
                         <img
-                            src="/images/online.jpg"
+                            src={`${import.meta.env.BASE_URL}images/online.jpg`}
                             alt="Online osobní trénink"
                         />
 
@@ -291,7 +291,7 @@ function About() {
             <div className="about-profile">
                 <div className="about-photo">
                     <img
-                        src="/images/omne.jpg"
+                        src={`${import.meta.env.BASE_URL}images/omne.jpg`}
                         alt="Portrét osobní trenérky Klárky"
                     />
                 </div>

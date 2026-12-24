@@ -1,8 +1,44 @@
 
+import { useState } from 'react'
+
 function Contact({ selectedTraining, onTrainingChange }) {
-    function handleSubmit(event) {
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [submitStatus, setSubmitStatus] = useState('')
+
+    async function handleSubmit(event) {
         event.preventDefault()
-        alert('Formulář zatím není napojený na odesílání e-mailů.')
+
+        if (isSubmitting) return
+
+        const form = event.currentTarget
+
+        setIsSubmitting(true)
+        setSubmitStatus('')
+
+        try {
+            const response = await fetch(
+                'https://formspree.io/f/mpprogby',
+                {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        Accept: 'application/json',
+                    },
+                }
+            )
+
+            if (response.ok) {
+                setSubmitStatus('success')
+                form.reset()
+                onTrainingChange('')
+            } else {
+                setSubmitStatus('error')
+            }
+        } catch (error) {
+            setSubmitStatus('error')
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     return (
@@ -45,10 +81,23 @@ function Contact({ selectedTraining, onTrainingChange }) {
                     </div>
                 </div>
 
-
                 <form className="contact-form" onSubmit={handleSubmit}>
 
                     <h3>Napiš mi zprávu</h3>
+
+                    <p className="form-required-note">
+                        * Povinné údaje
+                    </p>
+
+                    {/* Skryté antispamové pole */}
+                    <input
+                        type="text"
+                        name="_gotcha"
+                        tabIndex="-1"
+                        autoComplete="off"
+                        aria-hidden="true"
+                        style={{ display: 'none' }}
+                    />
 
                     <div className="form-group">
                         <label htmlFor="name">Jméno</label>
@@ -85,7 +134,9 @@ function Contact({ selectedTraining, onTrainingChange }) {
                             id="trainingType"
                             name="trainingType"
                             value={selectedTraining}
-                            onChange={(event) => onTrainingChange(event.target.value)}
+                            onChange={(event) =>
+                                onTrainingChange(event.target.value)
+                            }
                             required
                         >
                             <option value="" disabled>
@@ -138,9 +189,45 @@ function Contact({ selectedTraining, onTrainingChange }) {
                         />
                     </div>
 
-                    <button type="submit" className="contact-button">
-                        Odeslat zprávu
+                    <div className="form-group contact-consent-group">
+                        <label className="contact-consent">
+                            <input
+                                type="checkbox"
+                                name="privacyConsent"
+                                value="Souhlasím"
+                                required
+                            />
+
+                            <span>
+                                Souhlasím se zpracováním osobních údajů
+                                za účelem vyřízení mé poptávky.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="contact-button"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting
+                            ? 'Odesílám...'
+                            : 'Odeslat zprávu'}
                     </button>
+
+                    {submitStatus === 'success' && (
+                        <p className="form-success" role="status">
+                            Děkuji za zprávu! Úspěšně jsem ji odeslala.
+                            Brzy se ti ozvu. ❤️
+                        </p>
+                    )}
+
+                    {submitStatus === 'error' && (
+                        <p className="form-error" role="alert">
+                            Zprávu se nepodařilo odeslat.
+                            Zkus to prosím znovu nebo mi napiš e-mailem.
+                        </p>
+                    )}
 
                 </form>
 

@@ -9,8 +9,8 @@ Oceňuji především profesionální a zároveň přátelský přístup, indivi
 Tréninky mají smysl a probíhají v příjemné atmosféře.
 I když nás čeká ještě dost práce, za mě jednoznačně doporučuji. 😊`,
         author: 'Tomáš Hrabal',
-        role: 'Key Account manager',
-        date: null,
+        role: null,
+        date: '2026-12-21',
         photo: null,
     },
     {
@@ -19,20 +19,20 @@ I když nás čeká ještě dost práce, za mě jednoznačně doporučuji. 😊`
 Provedla mě pár cviky, při kterých si udělala obrázek o mém současném stavu a zjistila, kolik práce ji bude stát mě dát dohromady. 😄
 Co se mi na Klárce líbí, je její přístup. Zajímá ji, proč k ní chodíte, čeho chcete dosáhnout a na čem potřebujete zapracovat. Nejde jí jen o to, abyste si odcvičili hodinu a šli domů.
 Celý trénink se nesl v přátelském duchu, ale zároveň vám Klárka nedá nic zadarmo, což mi vyhovuje. Jsem zvědavá, kam se společně posuneme, a těším se na další tréninky.`,
-        author: 'Vaše zkušenosti',
-        role: 'Již brzy',
-        date: null,
+        author: 'Bára Nožková',
+        role: null,
+        date: '2026-12-18',
         photo: null,
     },
+    {
+        id: 3,
+        text: `Stačil jeden trénink, aby Klárka identifikovala moje slabiny a našla potenciál ke zlepšení dosavadní silové přípravy, která u mě doplňuje běžecký a běžkařský trénink. Pravidelně se potkáváme osobně, ale připravuje i plán na dálku pro ostatní “silové” dny - vždy podle mých časových možností a podle náročnosti běžeckých tréninků. Takže výsledky přišly rychle. Jo, šikanuje mě, vás bude taky, ale budete to milovat. :)`,
+        author: 'Michal Včeliš',
+        role: '',
+        date: '2026-12-23',
+        photo: `${import.meta.env.BASE_URL}images/recenze-03.jpg`,
+    },
 ]
-
-const reviewPlaceholder = {
-    text: `Síla, sebevědomí a radost z pohybu. Brzy tu přibudou zkušenosti těch, kteří se rozhodli začít.`,
-    author: 'Vaše zkušenosti',
-    role: 'Již brzy',
-    date: null,
-    photo: null,
-}
 
 // Formátování data do českého formátu
 function formatReviewDate(date) {
@@ -78,11 +78,11 @@ function ReviewCard({ review, onOpen }) {
                 )}
             </div>
 
-            {/* Autor a datum recenze */}
             <div className="review-author">
                 <span className="review-avatar" aria-hidden="true">
                     {String(review.id).padStart(2, '0')}
                 </span>
+
                 <div>
                     <strong>{review.author}</strong>
                     <span>{review.role}</span>
@@ -204,24 +204,6 @@ function Reviews() {
                             onOpen={setSelectedReview}
                         />
                     ))}
-
-                    <article className="review-card">
-                        <span className="review-quote" aria-hidden="true">„</span>
-
-                        <div className="review-content">
-                            <p className="review-placeholder">
-                                {reviewPlaceholder.text}
-                            </p>
-                        </div>
-
-                        <div className="review-author">
-                            <span className="review-avatar">03</span>
-                            <div>
-                                <strong>{reviewPlaceholder.author}</strong>
-                                <span>{reviewPlaceholder.role}</span>
-                            </div>
-                        </div>
-                    </article>
                 </div>
             </section>
 

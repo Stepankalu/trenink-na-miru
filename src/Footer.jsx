@@ -7,9 +7,7 @@ function Footer({ isBlog = false }) {
 
     return (
         <footer className="footer">
-
             <div className="footer-content">
-
                 <div className="footer-brand">
                     <a href={homeLink('uvod')} className="footer-logo">
                         TRÉNINK NA MÍRU
@@ -24,13 +22,21 @@ function Footer({ isBlog = false }) {
                 <div className="footer-navigation">
                     <h3>Rychlé odkazy</h3>
 
-                    <a href={homeLink('uvod')}>Úvod</a>
-                    <a href={homeLink('trenink')}>Možnosti tréninku</a>
-                    <a href={homeLink('omne')}>O mně</a>
-                    <a href={homeLink('cenik')}>Ceník</a>
-                    <a href={homeLink('recenze')}>Recenze</a>
-                    <a href={`${baseUrl}blog/`}>Blog</a>
-                    <a href={homeLink('kontakt')}>Kontakt</a>
+                    <div className="footer-links-grid">
+                        <div>
+                            <a href={homeLink('uvod')}>Úvod</a>
+                            <a href={homeLink('trenink')}>Možnosti tréninku</a>
+                            <a href={homeLink('omne')}>O mně</a>
+                            <a href={homeLink('galerie')}>Galerie</a>
+                        </div>
+
+                        <div>
+                            <a href={homeLink('cenik')}>Ceník</a>
+                            <a href={homeLink('recenze')}>Recenze</a>
+                            <a href={`${baseUrl}blog/`}>Blog</a>
+                            <a href={homeLink('kontakt')}>Kontakt</a>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="footer-social">
@@ -44,7 +50,6 @@ function Footer({ isBlog = false }) {
                         Instagram ↗
                     </a>
                 </div>
-
             </div>
 
             <div className="footer-bottom">
@@ -61,7 +66,6 @@ function Footer({ isBlog = false }) {
                 ↑
                 <span>Zpět nahoru</span>
             </a>
-
         </footer>
     )
 }

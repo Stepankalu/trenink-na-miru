@@ -2,40 +2,131 @@
 import './style.css'
 import Reviews from './Reviews.jsx'
 import Contact from './Contact.jsx'
-import { useState } from 'react'
 import Footer from './Footer.jsx'
+import { useState, useRef, useEffect } from 'react'
 
 // =========================================
 // NAVIGACE
 // =========================================
 
+
 function Navigation() {
+    const [activeSection, setActiveSection] = useState('uvod')
+    const mobileMenuRef = useRef(null)
+
+    useEffect(() => {
+        const sectionIds = [
+            'uvod',
+            'trenink',
+            'omne',
+            'galerie',
+            'cenik',
+            'recenze',
+            'kontakt',
+        ]
+
+        const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter(Boolean)
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visibleSections = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort(
+                        (a, b) =>
+                            a.boundingClientRect.top -
+                            b.boundingClientRect.top
+                    )
+
+                if (visibleSections.length > 0) {
+                    setActiveSection(visibleSections[0].target.id)
+                }
+            },
+            {
+                rootMargin: '-110px 0px -60% 0px',
+                threshold: 0,
+            }
+        )
+
+        sections.forEach((section) => observer.observe(section))
+
+        return () => observer.disconnect()
+    }, [])
+
+    function closeMobileMenu() {
+        if (mobileMenuRef.current) {
+            mobileMenuRef.current.open = false
+        }
+    }
+
+    const links = [
+        { id: 'uvod', label: 'Úvod' },
+        { id: 'trenink', label: 'Možnosti tréninku' },
+        { id: 'omne', label: 'O mně' },
+        { id: 'galerie', label: 'Galerie' },
+        { id: 'cenik', label: 'Ceník' },
+        { id: 'recenze', label: 'Recenze' },
+        { id: 'kontakt', label: 'Kontakt' },
+    ]
+
     return (
         <nav className="main-nav" aria-label="Hlavní navigace">
-            <a href="#uvod" className="logo">TRÉNINK NA MÍRU</a>
+            <a href="#uvod" className="logo">
+                TRÉNINK NA MÍRU
+            </a>
 
             <p className="nav-tagline">POHYB, KTERÝ DÁVÁ SMYSL</p>
 
             <div className="nav-links">
-                <a href="#uvod">Úvod</a>
-                <a href="#trenink">Možnosti tréninku</a>
-                <a href="#omne">O mně</a>
-                <a href="#cenik">Ceník</a>
-                <a href="#recenze">Recenze</a>
-                <a href={`${import.meta.env.BASE_URL}blog/`}>Blog</a>
-                <a href="#kontakt">Kontakt</a>
+                {links.map((link) => (
+                    <a
+                        key={link.id}
+                        href={`#${link.id}`}
+                        className={
+                            activeSection === link.id ? 'active' : ''
+                        }
+                        aria-current={
+                            activeSection === link.id ? 'location' : undefined
+                        }
+                    >
+                        {link.label}
+                    </a>
+                ))}
+
+                <a href={`${import.meta.env.BASE_URL}blog/`}>
+                    Blog
+                </a>
             </div>
 
-            <details className="mobile-menu">
+            <details className="mobile-menu" ref={mobileMenuRef}>
                 <summary aria-label="Otevřít navigaci">☰</summary>
+
                 <div className="mobile-links">
-                    <a href="#uvod">Úvod</a>
-                    <a href="#trenink">Možnosti tréninku</a>
-                    <a href="#omne">O mně</a>
-                    <a href="#cenik">Ceník</a>
-                    <a href="#recenze">Recenze</a>
-                    <a href={`${import.meta.env.BASE_URL}blog/`}>Blog</a>
-                    <a href="#kontakt">Kontakt</a>
+                    {links.map((link) => (
+                        <a
+                            key={link.id}
+                            href={`#${link.id}`}
+                            className={
+                                activeSection === link.id ? 'active' : ''
+                            }
+                            aria-current={
+                                activeSection === link.id
+                                    ? 'location'
+                                    : undefined
+                            }
+                            onClick={closeMobileMenu}
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+
+                    <a
+                        href={`${import.meta.env.BASE_URL}blog/`}
+                        onClick={closeMobileMenu}
+                    >
+                        Blog
+                    </a>
                 </div>
             </details>
         </nav>
@@ -392,6 +483,241 @@ function About() {
 
 
 // =========================================
+// GALERIE
+// =========================================
+
+function Gallery() {
+    const [selectedIndex, setSelectedIndex] = useState(null)
+    const touchStartX = useRef(null)
+
+    const isOpen = selectedIndex !== null
+
+    // Zamknutí stránky při otevření galerie
+    useEffect(() => {
+        if (!isOpen) return
+
+        const scrollY = window.scrollY
+        const body = document.body
+
+        const previousStyles = {
+            position: body.style.position,
+            top: body.style.top,
+            left: body.style.left,
+            right: body.style.right,
+            width: body.style.width,
+            overflow: body.style.overflow,
+        }
+
+        body.style.position = 'fixed'
+        body.style.top = `-${scrollY}px`
+        body.style.left = '0'
+        body.style.right = '0'
+        body.style.width = '100%'
+        body.style.overflow = 'hidden'
+
+        return () => {
+            body.style.position = previousStyles.position
+            body.style.top = previousStyles.top
+            body.style.left = previousStyles.left
+            body.style.right = previousStyles.right
+            body.style.width = previousStyles.width
+            body.style.overflow = previousStyles.overflow
+
+            const html = document.documentElement
+            const previousScrollBehavior = html.style.scrollBehavior
+
+            html.style.scrollBehavior = 'auto'
+            window.scrollTo(0, scrollY)
+            html.style.scrollBehavior = previousScrollBehavior
+        }
+    }, [isOpen])
+
+    // Fotografie a jejich individuální pozice
+    const images = [
+        {
+            src: `${import.meta.env.BASE_URL}images/klara-beh.jpg`,
+            alt: 'Klárka při běhu',
+            desktopPosition: 'center 50%',
+            mobilePosition: 'center 40%',
+        },
+        {
+            src: `${import.meta.env.BASE_URL}images/fitness.jpg`,
+            alt: 'Prostředí fitness centra',
+            desktopPosition: 'center center',
+            mobilePosition: 'center center',
+        },
+        {
+            src: `${import.meta.env.BASE_URL}images/workout.jpg`,
+            alt: 'Venkovní workoutové hřiště',
+            desktopPosition: 'center center',
+            mobilePosition: 'center 40%',
+        },
+        {
+            src: `${import.meta.env.BASE_URL}images/omne.jpg`,
+            alt: 'Portrét osobní trenérky Klárky',
+            desktopPosition: 'center 15%',
+            mobilePosition: 'center 5%',
+        },
+        {
+            src: `${import.meta.env.BASE_URL}images/online.jpg`,
+            alt: 'Online trénink',
+            desktopPosition: 'center center',
+            mobilePosition: 'center center',
+        },
+    ].slice(0, 6)
+
+    function showPrevious() {
+        setSelectedIndex((current) =>
+            current === 0 ? images.length - 1 : current - 1
+        )
+    }
+
+    function showNext() {
+        setSelectedIndex((current) =>
+            current === images.length - 1 ? 0 : current + 1
+        )
+    }
+
+    // Ovládání přejetím prstem
+    function handleTouchStart(event) {
+        touchStartX.current = event.touches[0].clientX
+    }
+
+    function handleTouchEnd(event) {
+        if (touchStartX.current === null) return
+
+        const touchEndX = event.changedTouches[0].clientX
+        const difference = touchStartX.current - touchEndX
+
+        if (Math.abs(difference) > 40) {
+            if (difference > 0) {
+                showNext()
+            } else {
+                showPrevious()
+            }
+        }
+
+        touchStartX.current = null
+    }
+
+    return (
+        <section className="gallery" id="galerie">
+            <div className="gallery-heading">
+                <p className="eyebrow">POHYB V PRAXI</p>
+                <h2>Malá galerie</h2>
+                <p>
+                    Nahlédni do světa tréninků, pohybu a aktivního života.
+                </p>
+            </div>
+
+            <div className="gallery-grid">
+                {images.map((image, index) => (
+                    <button
+                        className="gallery-item"
+                        type="button"
+                        key={image.src}
+                        onClick={() => setSelectedIndex(index)}
+                        aria-label={`Zvětšit fotografii: ${image.alt}`}
+                    >
+                        <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            style={{
+                                '--desktop-position':
+                                    image.desktopPosition || 'center center',
+                                '--mobile-position':
+                                    image.mobilePosition || 'center center',
+                            }}
+                        />
+
+                        <span className="gallery-item-number">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                    </button>
+                ))}
+            </div>
+
+            {isOpen && (
+                <div
+                    className="gallery-lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Fotogalerie"
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) {
+                            setSelectedIndex(null)
+                        }
+                    }}
+                >
+                    <button
+                        className="gallery-lightbox-close"
+                        type="button"
+                        onClick={() => setSelectedIndex(null)}
+                        aria-label="Zavřít galerii"
+                    >
+                        ×
+                    </button>
+
+                    <button
+                        className="gallery-lightbox-arrow gallery-lightbox-prev"
+                        type="button"
+                        onClick={showPrevious}
+                        aria-label="Předchozí fotografie"
+                    >
+                        ‹
+                    </button>
+
+                    <div
+                        className="gallery-lightbox-viewport"
+                        onTouchStart={handleTouchStart}
+                        onTouchEnd={handleTouchEnd}
+                        onTouchCancel={() => {
+                            touchStartX.current = null
+                        }}
+                    >
+                        <div
+                            className="gallery-lightbox-track"
+                            style={{
+                                transform: `translateX(-${selectedIndex * 100}%)`,
+                            }}
+                        >
+                            {images.map((image) => (
+                                <div
+                                    className="gallery-lightbox-slide"
+                                    key={image.src}
+                                >
+                                    <img
+                                        src={image.src}
+                                        alt={image.alt}
+                                        draggable={false}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <button
+                        className="gallery-lightbox-arrow gallery-lightbox-next"
+                        type="button"
+                        onClick={showNext}
+                        aria-label="Další fotografie"
+                    >
+                        ›
+                    </button>
+
+                    <span className="gallery-lightbox-counter">
+                        {selectedIndex + 1} / {images.length}
+                    </span>
+                </div>
+            )}
+        </section>
+    )
+}
+
+
+
+// =========================================
 // CENÍK
 // =========================================
 
@@ -507,6 +833,7 @@ function App() {
             <main>
                 <Training onSelectTraining={handleSelectTraining} />
                 <About />
+                <Gallery />
                 <Pricing onSelectTraining={handleSelectTraining} />
                 <Reviews />
                 <Contact
